@@ -560,3 +560,18 @@ html[data-pixelate="moz"] [data-slot="sheet-overlay"][data-closed] .pixelate-ima
         animation: none !important;
     }
 }
+
+/* The profile photo's comic print (src/lib/comicphoto.ts): a canvas over the photo, shown
+   only while it plays or holds the print. Not in the Wireframe and Solid shading modes. */
+.comic-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+}
+html[data-shading="wireframe"] .comic-canvas,
+html[data-shading="solid"] .comic-canvas {
+    display: none;
+}

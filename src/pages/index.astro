@@ -53,11 +53,13 @@ const links = [
                         Wide screens: the full-width photo, with the name under it. */}
                     <div class="flex items-center gap-4 lg:block">
                         {hasPhoto && (
-                            <img
-                                src="/headshot.jpg"
-                                alt="Photo of Namit Bhutani"
-                                class="size-24 lg:size-auto lg:w-full lg:aspect-square shrink-0 object-cover border border-border"
-                            />
+                            <div data-comic class="relative size-24 lg:size-auto lg:w-full lg:aspect-square shrink-0 border border-border overflow-hidden">
+                                <img
+                                    src="/headshot.jpg"
+                                    alt="Photo of Namit Bhutani"
+                                    class="block size-full object-cover"
+                                />
+                            </div>
                         )}
                         <h1 class="text-2xl lg:text-3xl lg:mt-5 font-semibold tracking-tight leading-tight"><span data-soft-name>{profile.name}</span></h1>
                     </div>
@@ -272,5 +274,7 @@ const links = [
 
 <script>
     import { setupOutliner } from "../lib/outliner";
+    import { setupComicPhoto } from "../lib/comicphoto";
     setupOutliner();
+    setupComicPhoto();
 </script>

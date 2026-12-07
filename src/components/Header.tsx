@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { setupPixelate } from "@/lib/pixelate";
+import { setupSoftNames } from "@/lib/trinames";
 import { useEffect, useState } from "react";
 import { homeOutline, pages } from "@/data/outline";
 import { profile } from "@/data/profile";
@@ -42,14 +43,20 @@ function Clock() {
   );
 }
 
-// `outliner`: the home page, whose three columns make the header wider on big screens.
-export function Header({ outliner = false }: { outliner?: boolean }) {
+// `outliner`: the home page, which shows its own Outliner on big screens (so no menu there).
+// `current`: the page's path, from the server, so the right workspace tab is selected in the
+// static HTML instead of popping in after hydration.
+export function Header({ outliner = false, current = "" }: { outliner?: boolean; current?: string }) {
   // Every .pixelate surface swaps its blur for the #pixelate filter below, where the browser can.
   useEffect(() => setupPixelate(), []);
 
+  // The names on the page (this one, and the profile's on the home page) are made of
+  // triangles: hover to see them, click a letter to shatter it (src/lib/trinames.ts).
+  useEffect(() => setupSoftNames(), []);
+
   // The menu's Outliner selects the page you're on (on the home page, src/lib/outliner.ts
   // selects the section instead).
-  const [path, setPath] = useState("");
+  const [path, setPath] = useState(current.replace(/\/$/, "") || "/");
   useEffect(() => setPath(location.pathname.replace(/\/$/, "") || "/"), []);
 
   return (
@@ -83,12 +90,14 @@ export function Header({ outliner = false }: { outliner?: boolean }) {
           </filter>
         ))}
       </svg>
-      {/* On the home page, as wide as its three columns. */}
-      <div className={cn("mx-auto w-full max-w-7xl flex h-14 items-center justify-between px-4 sm:px-6 lg:px-10", outliner && "xl:max-w-[88rem] 2xl:max-w-[100rem] xl:px-8 min-[90rem]:px-12")}>
+      {/* The same width on every page (the home page's three columns), so the name and the
+          workspace tabs stay put when you switch workspaces. */}
+      <div className="mx-auto w-full max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] flex h-14 items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-8 min-[90rem]:px-12">
         <div className="flex items-center gap-5 min-w-0">
-          <a href="/" className="flex items-center shrink-0">
-            <span className="text-[17px] font-semibold tracking-tight">Namit Bhutani</span>
-          </a>
+          {/* Not a link (Layout goes home): a name made of triangles. */}
+          <div className="flex items-center shrink-0">
+            <span data-soft-name className="text-[17px] font-semibold tracking-tight">Namit Bhutani</span>
+          </div>
           <nav aria-label="Workspaces" className="hidden md:flex items-center">
             {WORKSPACES.map((w) => (
               <a

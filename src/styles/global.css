@@ -152,6 +152,8 @@
         @apply font-sans;
         scroll-behavior: smooth;
         scroll-padding-top: 4.5rem;
+        /* Keep room for the scrollbar on every page, so short and long pages line up. */
+        scrollbar-gutter: stable;
     }
 }
 
